@@ -52,3 +52,59 @@ export interface QrSettings {
   size: number;
   margin: number;
 }
+
+export interface AnalyticsPeriod {
+  /** Dias locais AAAA-MM-DD, ambos inclusivos. */
+  from: string;
+  to: string;
+  tz: string;
+  days: number;
+}
+
+export interface BreakdownItem {
+  /** null = não identificado (ou acesso direto, no caso da origem). */
+  key: string | null;
+  clicks: number;
+}
+
+export interface AnalyticsSummary {
+  period: AnalyticsPeriod;
+  totalClicks: number;
+  uniqueVisitors: number;
+  series: { date: string; clicks: number }[];
+  countries: BreakdownItem[];
+  devices: BreakdownItem[];
+  browsers: BreakdownItem[];
+  os: BreakdownItem[];
+  referrers: BreakdownItem[];
+}
+
+export interface TopLink {
+  id: string;
+  code: string;
+  title: string | null;
+  originalUrl: string;
+  clicks: number;
+  shortUrl: string;
+}
+
+export interface AccountAnalytics extends AnalyticsSummary {
+  totalLinks: number;
+  topLinks: TopLink[];
+}
+
+export interface LinkAnalytics extends AnalyticsSummary {
+  link: ShortLink;
+}
+
+export interface ClickEntry {
+  id: string;
+  clickedAt: string;
+  country: string | null;
+  region: string | null;
+  device: 'desktop' | 'mobile' | 'tablet' | 'other' | null;
+  browser: string | null;
+  os: string | null;
+  referrerHost: string | null;
+  isBot: boolean;
+}
