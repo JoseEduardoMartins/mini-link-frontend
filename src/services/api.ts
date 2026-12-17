@@ -3,6 +3,11 @@ import axios, { AxiosError } from 'axios';
 /** Em dev usa /api no mesmo origin (proxy do Vite → backend na 3003). */
 const API_URL = import.meta.env.DEV ? '/api' : import.meta.env.VITE_API_URL || '/api';
 
+/** Endereço absoluto da API (para exemplos de uso, como o curl das chaves). */
+export function apiBaseUrl(): string {
+  return new URL(API_URL, window.location.origin).toString().replace(/\/$/, '');
+}
+
 export const TOKEN_KEY = 'urlix.token';
 export const USER_KEY = 'urlix.user';
 
