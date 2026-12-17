@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link2, Plus, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useConfirm } from '@/components/ConfirmDialog';
 import { EmptyState } from '@/components/EmptyState';
@@ -167,6 +168,11 @@ export default function LinksPage() {
                     setFormOpen(true);
                   }}
                   onDelete={() => onDelete(link)}
+                  renderTitle={(title) => (
+                    <RouterLink to={`/dashboard/links/${link.id}`} className="hover:underline hover:underline-offset-4">
+                      {title}
+                    </RouterLink>
+                  )}
                 />
               ))}
             </ul>
