@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tokens do Urlix. A identidade vem da própria web: azul de hyperlink
+ * (primária), violeta de link visitado e o amarelo da seleção de texto, usado
+ * só para marcar o código curto. Canais HSL para o padrão shadcn.
+ */
+@layer base {
+  :root {
+    --background: 228 45% 98%; /* #F7F8FC */
+    --foreground: 236 41% 14%; /* #141632 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 236 41% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 236 41% 14%;
+
+    --primary: 236 100% 57%; /* #2433FF */
+    --primary-foreground: 0 0% 100%;
+
+    --visited: 273 58% 44%; /* #6B2FB3 */
+    --visited-foreground: 0 0% 100%;
+
+    --selection: 51 100% 68%; /* #FFE45C */
+
+    --secondary: 230 40% 95%;
+    --secondary-foreground: 236 41% 20%;
+
+    --muted: 230 35% 95%;
+    --muted-foreground: 234 14% 44%;
+
+    --accent: 234 100% 96%;
+    --accent-foreground: 236 90% 40%;
+
+    --destructive: 357 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 64% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 30 92% 38%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 232 30% 89%;
+    --input: 232 26% 84%;
+    --ring: 236 100% 57%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 236 38% 9%;
+    --foreground: 230 40% 96%;
+
+    --card: 236 34% 12%;
+    --card-foreground: 230 40% 96%;
+    --popover: 236 34% 12%;
+    --popover-foreground: 230 40% 96%;
+
+    --primary: 234 100% 70%;
+    --primary-foreground: 236 41% 10%;
+
+    --visited: 273 70% 72%;
+    --visited-foreground: 236 41% 10%;
+
+    --selection: 51 100% 62%;
+
+    --secondary: 236 28% 18%;
+    --secondary-foreground: 230 40% 96%;
+
+    --muted: 236 28% 16%;
+    --muted-foreground: 232 18% 68%;
+
+    --accent: 236 40% 20%;
+    --accent-foreground: 230 40% 96%;
+
+    --destructive: 357 70% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 48%;
+    --success-foreground: 236 41% 10%;
+
+    --warning: 36 92% 60%;
+    --warning-foreground: 236 41% 10%;
+
+    --border: 236 26% 22%;
+    --input: 236 26% 26%;
+    --ring: 234 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: hsl(var(--selection));
+    color: hsl(236 41% 14%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@layer components {
+  /* O código curto em destaque: como um trecho selecionado na página. */
+  .short-highlight {
+    background: linear-gradient(transparent 12%, hsl(var(--selection)) 12%, hsl(var(--selection)) 88%, transparent 88%);
+    color: hsl(236 41% 14%);
+    padding: 0 0.12em;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero da landing: a URL longa encolhe e o link curto é "selecionado". Uma vez só. */
+@layer components {
+  .shrink-long {
+    animation: shrink-long 900ms cubic-bezier(0.7, 0, 0.2, 1) 700ms both;
+  }
+  .reveal-short {
+    animation: reveal-short 500ms ease-out 1450ms both;
+  }
+  .reveal-short .short-highlight {
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    background-image: linear-gradient(transparent 12%, hsl(var(--selection)) 12%, hsl(var(--selection)) 88%, transparent 88%);
+    background-color: transparent;
+    animation: select-sweep 450ms ease-out 1750ms both;
+  }
+}
+
+@keyframes shrink-long {
+  from {
+    max-width: 100%;
+    opacity: 1;
+  }
+  to {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+@keyframes reveal-short {
+  from {
+    opacity: 0;
+    transform: translateY(0.15em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes select-sweep {
+  to {
+    background-size: 100% 100%;
+  }
+}
