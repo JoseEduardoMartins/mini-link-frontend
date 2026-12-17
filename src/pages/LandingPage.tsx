@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FeatureList } from '@/components/landing/FeatureList';
+import { PlansSection } from '@/components/landing/PlansSection';
 import { ShortenHero } from '@/components/landing/ShortenHero';
 import { Logo } from '@/components/Logo';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -46,6 +47,8 @@ export default function LandingPage() {
             </p>
           </div>
         </section>
+
+        <PlansSection />
       </main>
 
       <footer className="border-t">
