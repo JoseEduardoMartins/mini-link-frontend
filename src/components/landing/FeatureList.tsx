@@ -12,7 +12,7 @@ const FEATURES: Feature[] = [
     text: 'Troque o código aleatório por uma palavra que as pessoas lembram e digitam.',
     example: (
       <>
-        urlix.app/<span className="short-highlight">black-friday</span>
+        mini-link.app/<span className="short-highlight">black-friday</span>
       </>
     ),
   },

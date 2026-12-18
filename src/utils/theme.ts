@@ -1,6 +1,6 @@
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'urlix.theme';
+const STORAGE_KEY = 'mini-link.theme';
 
 export function getTheme(): Theme {
   const stored = localStorage.getItem(STORAGE_KEY);

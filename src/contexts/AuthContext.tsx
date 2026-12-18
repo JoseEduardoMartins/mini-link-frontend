@@ -53,8 +53,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null);
       queryClient.clear();
     };
-    window.addEventListener('urlix:logout', onLogout);
-    return () => window.removeEventListener('urlix:logout', onLogout);
+    window.addEventListener('mini-link:logout', onLogout);
+    return () => window.removeEventListener('mini-link:logout', onLogout);
   }, [queryClient]);
 
   const setSession = useCallback((auth: { accessToken: string; user: User }) => {

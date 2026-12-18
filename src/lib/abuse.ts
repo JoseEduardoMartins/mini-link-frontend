@@ -16,7 +16,7 @@ export const ABUSE_STATUS_LABEL: Record<AbuseStatus, string> = {
 
 /**
  * Aceita o código ("aZ3k9Qx") ou o link curto inteiro
- * ("https://urlix.app/aZ3k9Qx") e devolve só o código.
+ * ("https://mini-link.app/aZ3k9Qx") e devolve só o código.
  */
 export function extractCode(input: string): string {
   const value = input.trim();

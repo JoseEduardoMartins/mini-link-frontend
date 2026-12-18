@@ -89,7 +89,7 @@ export function PlanSection() {
                   ))}
               </ul>
               <p className="mt-3 text-xs text-muted-foreground">
-                O pagamento pelo site ainda não está disponível. Para mudar de plano, peça ao suporte do Urlix.
+                O pagamento pelo site ainda não está disponível. Para mudar de plano, peça ao suporte do mini-link.
               </p>
             </div>
           )}
@@ -216,7 +216,7 @@ export function ApiKeysSection() {
         <div className="flex items-start gap-3 rounded-lg border border-dashed p-4 text-sm">
           <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <p>
-            A API faz parte dos planos Pro e Business. Seu plano atual, {plan.name}, usa o Urlix só pelo painel.
+            A API faz parte dos planos Pro e Business. Seu plano atual, {plan.name}, usa o mini-link só pelo painel.
           </p>
         </div>
       ) : (
