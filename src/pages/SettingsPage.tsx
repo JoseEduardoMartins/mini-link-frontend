@@ -1,5 +1,6 @@
 import { PageHeader } from '@/components/PageHeader';
 import { DeleteAccountSection, PasswordSection, ProfileSection } from './settings/AccountSections';
+import { ApiKeysSection, PlanSection } from './settings/PlanSections';
 
 export default function SettingsPage() {
   return (
@@ -8,6 +9,8 @@ export default function SettingsPage() {
       <div>
         <ProfileSection />
         <PasswordSection />
+        <PlanSection />
+        <ApiKeysSection />
         <DeleteAccountSection />
       </div>
     </div>

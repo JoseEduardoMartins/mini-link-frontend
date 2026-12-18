@@ -108,3 +108,41 @@ export interface ClickEntry {
   referrerHost: string | null;
   isBot: boolean;
 }
+
+export type PlanCode = 'free' | 'pro' | 'business';
+
+export interface Plan {
+  code: PlanCode;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  /** null = ilimitado */
+  maxLinksPerMonth: number | null;
+  customCodes: boolean;
+  apiAccess: boolean;
+  maxApiKeys: number;
+  analyticsDays: number;
+}
+
+export interface PlanUsage {
+  linksThisMonth: number;
+  maxLinksPerMonth: number | null;
+  apiKeys: number;
+  maxApiKeys: number;
+  resetsAt: string;
+}
+
+export interface SubscriptionInfo {
+  plan: Plan;
+  subscription: { status: 'active' | 'canceled'; currentPeriodEnd: string | null } | null;
+  usage: PlanUsage;
+}
+
+export interface ApiKey {
+  id: string;
+  name: string;
+  prefix: string;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
