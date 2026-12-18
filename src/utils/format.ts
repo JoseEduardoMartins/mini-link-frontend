@@ -60,3 +60,15 @@ export function countryFlag(code: string | null): string {
   if (!code || !/^[A-Z]{2}$/.test(code)) return '🌐';
   return String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 }
+
+const DEVICE_LABEL: Record<string, string> = {
+  desktop: 'Computador',
+  mobile: 'Celular',
+  tablet: 'Tablet',
+  other: 'Outro',
+};
+
+/** Tipo de aparelho gravado no clique → rótulo em português. */
+export function deviceLabel(key: string | null): string {
+  return key ? (DEVICE_LABEL[key] ?? key) : 'Não identificado';
+}
