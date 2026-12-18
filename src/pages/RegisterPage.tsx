@@ -71,7 +71,7 @@ export default function RegisterPage() {
           {isSubmitting ? 'Criando conta…' : 'Criar conta'}
         </Button>
         <p className="text-xs text-muted-foreground">
-          Ao criar a conta você concorda em não usar o Urlix para spam, golpes ou conteúdo ilegal.
+          Ao criar a conta você concorda em não usar o mini-link para spam, golpes ou conteúdo ilegal.
           Links assim são bloqueados.
         </p>
       </form>

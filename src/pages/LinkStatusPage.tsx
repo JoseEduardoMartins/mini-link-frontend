@@ -14,7 +14,7 @@ const STATES = {
   },
   blocked: {
     title: 'Este link foi bloqueado',
-    text: 'Ele foi desativado por ferir as regras de uso do Urlix, por exemplo por levar a um golpe.',
+    text: 'Ele foi desativado por ferir as regras de uso do mini-link, por exemplo por levar a um golpe.',
   },
 } as const;
 
@@ -41,7 +41,7 @@ export default function LinkStatusPage() {
         <p className="mt-4 text-lg text-muted-foreground">{info.text}</p>
         <div className="mt-8 flex flex-wrap gap-2">
           <Button asChild>
-            <Link to="/">Conhecer o Urlix</Link>
+            <Link to="/">Conhecer o mini-link</Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/register">Criar meus links</Link>

@@ -11,12 +11,12 @@ const LONG_URL =
 /** O que o hero mostra: a URL longa de verdade encolhendo até o link curto. */
 function ShrinkDemo() {
   return (
-    <div className="mt-12 max-w-3xl" aria-label="Exemplo: uma URL longa vira urlix.app/natal">
+    <div className="mt-12 max-w-3xl" aria-label="Exemplo: uma URL longa vira mini-link.app/natal">
       <p className="shrink-long overflow-hidden whitespace-nowrap font-mono text-sm text-muted-foreground sm:text-base">
         {LONG_URL}
       </p>
       <p className="reveal-short -mt-6 font-mono text-3xl font-medium tracking-tight sm:-mt-7 sm:text-5xl">
-        urlix.app/<span className="short-highlight">natal</span>
+        mini-link.app/<span className="short-highlight">natal</span>
       </p>
     </div>
   );

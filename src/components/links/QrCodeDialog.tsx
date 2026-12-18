@@ -77,7 +77,7 @@ export function QrCodeDialog({
 
   const download = async (format: 'png' | 'svg') => {
     try {
-      downloadBlob(await linkService.qrImage(id!, format), `urlix-${link!.code}.${format}`);
+      downloadBlob(await linkService.qrImage(id!, format), `mini-link-${link!.code}.${format}`);
     } catch (err) {
       toast.error(getApiErrorMessage(err));
     }

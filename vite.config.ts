@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
-        // Em dev, /api vai para o backend (sem CORS). Backend do Urlix em 3003.
+        // Em dev, /api vai para o backend (sem CORS). Backend do mini-link em 3003.
         '/api': { target: 'http://localhost:3003', changeOrigin: true },
       },
     },

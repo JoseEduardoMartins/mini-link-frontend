@@ -2,7 +2,7 @@ import { countryFlag, countryName, formatMoney, formatRelative, prettyUrl } from
 
 describe('format', () => {
   it('prettyUrl tira protocolo e barra final', () => {
-    expect(prettyUrl('https://urlix.app/abc/')).toBe('urlix.app/abc');
+    expect(prettyUrl('https://mini-link.app/abc/')).toBe('mini-link.app/abc');
     expect(prettyUrl('http://x.com')).toBe('x.com');
   });
 

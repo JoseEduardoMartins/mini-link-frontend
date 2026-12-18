@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 /*
- * Tokens do Urlix. A identidade vem da própria web: azul de hyperlink
+ * Tokens do mini-link. A identidade vem da própria web: azul de hyperlink
  * (primária), violeta de link visitado e o amarelo da seleção de texto, usado
  * só para marcar o código curto. Canais HSL para o padrão shadcn.
  */

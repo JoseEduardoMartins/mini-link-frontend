@@ -67,7 +67,7 @@ export function ReportForm({ code }: { code?: string }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       {!code && (
         <FormField id="report-link" label="Link curto" error={errors.link?.message} hint="O link inteiro ou só o código depois da barra.">
-          <Input id="report-link" className="font-mono" placeholder="urlix.app/aZ3k9Qx" aria-invalid={!!errors.link} {...register('link')} />
+          <Input id="report-link" className="font-mono" placeholder="mini-link.app/aZ3k9Qx" aria-invalid={!!errors.link} {...register('link')} />
         </FormField>
       )}
       {code && errors.link && <p role="alert" className="text-sm text-destructive">{errors.link.message}</p>}

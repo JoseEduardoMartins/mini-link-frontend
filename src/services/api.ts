@@ -8,8 +8,8 @@ export function apiBaseUrl(): string {
   return new URL(API_URL, window.location.origin).toString().replace(/\/$/, '');
 }
 
-export const TOKEN_KEY = 'urlix.token';
-export const USER_KEY = 'urlix.user';
+export const TOKEN_KEY = 'mini-link.token';
+export const USER_KEY = 'mini-link.user';
 
 /** Teto de `limit` aceito pelo backend. */
 export const MAX_PAGE_SIZE = 100;
@@ -38,7 +38,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !isAttempt) {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
-      window.dispatchEvent(new Event('urlix:logout'));
+      window.dispatchEvent(new Event('mini-link:logout'));
       if (!['/login', '/'].includes(window.location.pathname)) {
         window.history.pushState({}, '', '/login');
         window.dispatchEvent(new PopStateEvent('popstate'));

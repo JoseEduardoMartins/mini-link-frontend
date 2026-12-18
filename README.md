@@ -1,8 +1,8 @@
-# Urlix — Web (mini-link-frontend)
+# mini-link — Web (mini-link-frontend)
 
 > Seus links menores, suas possibilidades maiores.
 
-Painel web do Urlix: encurtamento, gerenciamento e analytics de links.
+Painel web do mini-link: encurtamento, gerenciamento e analytics de links.
 React + Vite + TypeScript + Tailwind + shadcn/ui. A API fica em `mini-link-backend`.
 
 ## Rodando localmente
@@ -14,7 +14,7 @@ npm install
 npm run dev        # http://localhost:5173 (proxy de /api → localhost:3003)
 ```
 
-Usuários do seed do backend: `demo@urlix.dev` / `demo1234` e `admin@urlix.dev` / `admin123` (só dev).
+Usuários do seed do backend: `demo@mini-link.dev` / `demo1234` e `admin@mini-link.dev` / `admin123` (só dev).
 
 ## Deploy (Vercel)
 
@@ -22,8 +22,8 @@ Importe o repositório na Vercel (preset Vite, comandos padrão) e defina:
 
 | Variável | Exemplo |
 |---|---|
-| `VITE_API_URL` | `https://urlix-api.onrender.com/api` |
-| `VITE_SHORT_BASE_URL` | `https://urlix-api.onrender.com` (o domínio dos links curtos, igual ao `SHORT_BASE_URL` da API) |
+| `VITE_API_URL` | `https://mini-link-backend-az1e.onrender.com/api` |
+| `VITE_SHORT_BASE_URL` | `https://mini-link-backend-az1e.onrender.com` (o domínio dos links curtos, igual ao `SHORT_BASE_URL` da API) |
 
 Sem as duas, o build na Vercel falha de propósito (`vite.config.ts`). O `vercel.json` já faz o fallback da SPA
 e manda os cabeçalhos de segurança. Depois do primeiro deploy, coloque a URL da Vercel em `FRONTEND_URL` na API.
