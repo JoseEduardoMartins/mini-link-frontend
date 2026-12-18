@@ -18,6 +18,9 @@ const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const LinksPage = lazy(() => import('@/pages/LinksPage'));
 const LinkDetailPage = lazy(() => import('@/pages/LinkDetailPage'));
 const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage'));
+const AdminPage = lazy(() => import('@/pages/admin/AdminPage'));
+const LinkStatusPage = lazy(() => import('@/pages/LinkStatusPage'));
+const ReportPage = lazy(() => import('@/pages/ReportPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -48,6 +51,8 @@ export default function App() {
                   <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 </Route>
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
+                <Route path="/link/:state" element={<LinkStatusPage />} />
+                <Route path="/denunciar" element={<ReportPage />} />
 
                 <Route element={<ProtectedRoute />}>
                   <Route element={<AppLayout />}>
@@ -57,7 +62,7 @@ export default function App() {
                     <Route path="/dashboard/analytics" element={<AnalyticsPage />} />
                     <Route path="/dashboard/settings" element={<SettingsPage />} />
                     <Route element={<AdminRoute />}>
-                      <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
+                      <Route path="/admin" element={<AdminPage />} />
                     </Route>
                   </Route>
                 </Route>
