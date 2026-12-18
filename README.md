@@ -16,8 +16,17 @@ npm run dev        # http://localhost:5173 (proxy de /api → localhost:3003)
 
 Usuários do seed do backend: `demo@urlix.dev` / `demo1234` e `admin@urlix.dev` / `admin123` (só dev).
 
-Produção: defina `VITE_API_URL` (ex.: `https://api.urlix.app/api`). O `vercel.json` já faz o
-fallback da SPA.
+## Deploy (Vercel)
+
+Importe o repositório na Vercel (preset Vite, comandos padrão) e defina:
+
+| Variável | Exemplo |
+|---|---|
+| `VITE_API_URL` | `https://urlix-api.onrender.com/api` |
+| `VITE_SHORT_BASE_URL` | `https://urlix-api.onrender.com` (o domínio dos links curtos, igual ao `SHORT_BASE_URL` da API) |
+
+Sem as duas, o build na Vercel falha de propósito (`vite.config.ts`). O `vercel.json` já faz o fallback da SPA
+e manda os cabeçalhos de segurança. Depois do primeiro deploy, coloque a URL da Vercel em `FRONTEND_URL` na API.
 
 Testes: `npm test` · Lint: `npm run lint` · Build: `npm run build`.
 
