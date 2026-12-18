@@ -75,7 +75,7 @@ export function ClicksChart({ series, height = 260 }: ClicksChartProps) {
       </div>
       {empty && (
         <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-sm text-muted-foreground">
-          Nenhum clique neste período.
+          <span className="bg-card px-2">Nenhum clique neste período.</span>
         </p>
       )}
       <table className="sr-only">
