@@ -146,3 +146,41 @@ export interface ApiKey {
   revokedAt: string | null;
   createdAt: string;
 }
+
+export interface AdminStats {
+  users: number;
+  activeUsers: number;
+  newUsers30d: number;
+  links: number;
+  newLinks30d: number;
+  blockedLinks: number;
+  clicks: number;
+  clicks30d: number;
+  openReports: number;
+  usersByPlan: { planCode: string; users: number }[];
+}
+
+export interface AdminUser extends User {
+  planCode: PlanCode;
+  linkCount: number;
+}
+
+export interface AdminLink extends ShortLink {
+  owner: { id: string; name: string; email: string } | null;
+}
+
+export type AbuseReason = 'spam' | 'phishing' | 'malware' | 'illegal' | 'other';
+export type AbuseStatus = 'open' | 'resolved' | 'dismissed';
+
+export interface AbuseReport {
+  id: string;
+  urlId: string;
+  reason: AbuseReason;
+  details: string | null;
+  reporterEmail: string | null;
+  status: AbuseStatus;
+  resolutionNote: string | null;
+  resolvedAt: string | null;
+  createdAt: string;
+  url: { id: string; code: string; originalUrl: string; status: UrlStatus; title: string | null; shortUrl: string } | null;
+}
