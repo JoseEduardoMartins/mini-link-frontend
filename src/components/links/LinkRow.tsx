@@ -69,7 +69,7 @@ export function LinkRow({ link, copied, onCopy, onQr, onEdit, onDelete, renderTi
         <span className="font-display text-lg font-semibold tabular-nums">{formatNumber(link.clickCount)}</span>{' '}
         <span className="text-muted-foreground md:block md:text-xs">
           {link.clickCount === 1 ? 'clique' : 'cliques'}
-          <span className="md:hidden">, último {formatRelative(link.lastClickedAt)}</span>
+          {link.lastClickedAt && <span className="md:hidden">, último {formatRelative(link.lastClickedAt)}</span>}
         </span>
       </div>
 
