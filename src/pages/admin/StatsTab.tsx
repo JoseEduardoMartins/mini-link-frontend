@@ -8,6 +8,8 @@ import { formatNumber } from '@/utils/format';
 
 const PLAN_NAME: Record<string, string> = { free: 'Grátis', pro: 'Pro', business: 'Business' };
 
+const newIn30d = (n: number) => `${formatNumber(n)} ${n === 1 ? 'novo' : 'novos'} em 30 dias`;
+
 export function StatsTab({ onOpenReports }: { onOpenReports: () => void }) {
   const query = useQuery({ queryKey: ['admin', 'stats'], queryFn: adminService.stats });
   if (query.isLoading) return <Skeleton className="h-40 w-full" />;
@@ -30,9 +32,9 @@ export function StatsTab({ onOpenReports }: { onOpenReports: () => void }) {
       )}
       <StatStrip
         stats={[
-          { label: 'Usuários', value: formatNumber(s.users), hint: `${formatNumber(s.newUsers30d)} novos em 30 dias` },
+          { label: 'Usuários', value: formatNumber(s.users), hint: newIn30d(s.newUsers30d) },
           { label: 'Ativos', value: formatNumber(s.activeUsers) },
-          { label: 'Links', value: formatNumber(s.links), hint: `${formatNumber(s.newLinks30d)} novos em 30 dias` },
+          { label: 'Links', value: formatNumber(s.links), hint: newIn30d(s.newLinks30d) },
           { label: 'Bloqueados', value: formatNumber(s.blockedLinks) },
         ]}
       />
