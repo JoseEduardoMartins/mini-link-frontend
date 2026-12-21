@@ -48,7 +48,8 @@ export default function LinkDetailPage() {
   const remove = useMutation({
     mutationFn: () => linkService.remove(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['links'] });
+      // Menos as deste link: a página ainda está montada e buscaria algo que já não existe (404).
+      queryClient.invalidateQueries({ queryKey: ['links'], predicate: (q) => q.queryKey[1] !== id });
       toast.success('Link excluído.');
       navigate('/dashboard/links', { replace: true });
     },
