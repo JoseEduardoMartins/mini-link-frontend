@@ -41,9 +41,10 @@ export function ReportsTab() {
         blockLink: decision === 'block',
         note: decision === 'block' ? `Denúncia procedente: ${ABUSE_REASON_LABEL[report.reason].toLowerCase()}` : null,
       }),
-    onSuccess: (_, { decision }) => {
+    onSuccess: async (_, { decision }) => {
+      // Antes do aviso: a denúncia já saiu da lista e os botões ficam travados até lá.
+      await queryClient.invalidateQueries({ queryKey: ['admin'] });
       toast.success(decision === 'block' ? 'Link bloqueado e denúncia resolvida.' : decision === 'dismiss' ? 'Denúncia descartada.' : 'Denúncia resolvida.');
-      queryClient.invalidateQueries({ queryKey: ['admin'] });
     },
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });

@@ -36,22 +36,23 @@ export function UsersTab() {
     queryFn: () => adminService.users(params),
     placeholderData: keepPreviousData,
   });
+  // Esperado antes do aviso: a lista já mostra o resultado quando ele aparece.
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['admin'] });
 
   const setPlan = useMutation({
     mutationFn: ({ id, planCode }: { id: string; planCode: PlanCode }) => adminService.setPlan(id, planCode),
-    onSuccess: () => {
+    onSuccess: async () => {
+      await refresh();
       toast.success('Plano alterado.');
-      refresh();
     },
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });
 
   const toggle = useMutation({
     mutationFn: (u: AdminUser) => adminService.updateUser(u.id, { isActive: !u.isActive }),
-    onSuccess: (u) => {
+    onSuccess: async (u) => {
+      await refresh();
       toast.success(u.isActive ? 'Conta reativada.' : 'Conta desativada.');
-      refresh();
     },
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });
@@ -116,7 +117,7 @@ export function UsersTab() {
                     <TableCell>
                       <SelectNative
                         aria-label={`Plano de ${u.name}`}
-                        className="h-8 w-32"
+                        className="h-9 w-32 py-1"
                         value={u.planCode}
                         disabled={setPlan.isPending}
                         onChange={(e) => setPlan.mutate({ id: u.id, planCode: e.target.value as PlanCode })}

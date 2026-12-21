@@ -37,22 +37,23 @@ export function LinksTab() {
     queryFn: () => adminService.links(params),
     placeholderData: keepPreviousData,
   });
+  // Esperado antes do aviso: a lista já mostra o resultado e os botões ficam travados até lá.
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['admin'] });
 
   const block = useMutation({
     mutationFn: ({ id, reason }: { id: string; reason: string | null }) => adminService.blockLink(id, reason),
-    onSuccess: () => {
-      toast.success('Link bloqueado.');
+    onSuccess: async () => {
+      await refresh();
       setBlocking(null);
-      refresh();
+      toast.success('Link bloqueado.');
     },
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });
   const unblock = useMutation({
     mutationFn: (id: string) => adminService.unblockLink(id),
-    onSuccess: () => {
+    onSuccess: async () => {
+      await refresh();
       toast.success('Link desbloqueado.');
-      refresh();
     },
     onError: (err) => toast.error(getApiErrorMessage(err)),
   });
