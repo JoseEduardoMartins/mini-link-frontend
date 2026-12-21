@@ -21,23 +21,31 @@ export function formatDateTime(value: string | Date | null | undefined): string 
   });
 }
 
-/** "há 3 min", "há 2 dias" — para "último clique". */
+/** Dias de calendário (no fuso do navegador) entre duas datas. */
+function calendarDays(from: Date, to: Date): number {
+  const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((day(to) - day(from)) / 86_400_000);
+}
+
+/**
+ * "há 3 minutos", "ontem", "há 3 dias" — para "último clique". A partir de 24 h
+ * conta dias do calendário: contar blocos de 24 h chamaria de "anteontem" um
+ * clique de três dias atrás feito mais tarde no dia.
+ */
 export function formatRelative(value: string | Date | null | undefined, now = Date.now()): string {
   if (!value) return 'nunca';
-  const seconds = Math.round((now - new Date(value).getTime()) / 1000);
+  const date = new Date(value);
+  const seconds = Math.round((now - date.getTime()) / 1000);
   if (seconds < 60) return 'agora há pouco';
   const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
-  const steps: [Intl.RelativeTimeFormatUnit, number][] = [
-    ['minute', 60],
-    ['hour', 3600],
-    ['day', 86400],
-    ['month', 2592000],
-    ['year', 31536000],
-  ];
-  let unit: Intl.RelativeTimeFormatUnit = 'minute';
-  let size = 60;
-  for (const [u, s] of steps) if (seconds >= s) [unit, size] = [u, s];
-  return rtf.format(-Math.floor(seconds / size), unit);
+  if (seconds < 3600) return rtf.format(-Math.floor(seconds / 60), 'minute');
+  if (seconds < 86_400) return rtf.format(-Math.floor(seconds / 3600), 'hour');
+  const days = calendarDays(date, new Date(now));
+  if (days < 30) return rtf.format(-days, 'day');
+  // Sem "auto" aqui: 30 dias atrás pode ainda ser "este mês".
+  const exact = new Intl.RelativeTimeFormat('pt-BR');
+  if (days < 365) return exact.format(-Math.floor(days / 30), 'month');
+  return exact.format(-Math.floor(days / 365), 'year');
 }
 
 /** URL sem protocolo e sem barra final, para exibição. */
