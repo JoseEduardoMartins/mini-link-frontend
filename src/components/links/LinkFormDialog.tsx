@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -19,10 +20,14 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { getApiErrorMessage } from '@/services/api';
 import { linkService, type CodeAvailability } from '@/services/link.service';
 import type { ShortLink } from '@/types';
+import { cn } from '@/utils/cn';
 import { fromDateTimeLocal, toDateTimeLocal } from '@/utils/link-status';
+import { hasUtm, readUtm, UTM_FIELDS, withUtm } from '@/utils/utm';
 
 const CODE_PATTERN = /^[A-Za-z0-9_-]{3,32}$/;
 const SHORT_BASE = (import.meta.env.VITE_SHORT_BASE_URL || 'http://localhost:3003').replace(/^https?:\/\//, '');
+
+const looksLikeUrl = (v: string) => /^https?:\/\/\S+\.\S+/i.test(v);
 
 const schema = z.object({
   originalUrl: z
@@ -30,7 +35,7 @@ const schema = z.object({
     .trim()
     .min(1, 'Cole o link que você quer encurtar.')
     .max(2048, 'O link pode ter no máximo 2048 caracteres.')
-    .refine((v) => /^https?:\/\/\S+\.\S+/i.test(v), 'Use o endereço completo, com http:// ou https://.'),
+    .refine(looksLikeUrl, 'Use o endereço completo, com http:// ou https://.'),
   title: z.string().trim().max(200, 'Use no máximo 200 caracteres.'),
   code: z
     .string()
@@ -92,16 +97,23 @@ export function LinkFormDialog({
     formState: { errors },
   } = useForm<Values>({ resolver: zodResolver(schema) });
 
+  const [utmOpen, setUtmOpen] = useState(false);
+
   useEffect(() => {
     if (!open) return;
+    const originalUrl = link?.originalUrl ?? initialUrl ?? '';
+    setUtmOpen(hasUtm(originalUrl));
     reset({
-      originalUrl: link?.originalUrl ?? initialUrl ?? '',
+      originalUrl,
       title: link?.title ?? '',
       code: '',
       expiresAt: toDateTimeLocal(link?.expiresAt),
     });
   }, [open, link, initialUrl, reset]);
 
+  const originalUrl = watch('originalUrl') ?? '';
+  const utm = readUtm(originalUrl);
+  const canEditUtm = looksLikeUrl(originalUrl.trim());
   const code = watch('code') ?? '';
   const expiresAt = watch('expiresAt');
   const availability = useCodeAvailability(code, open && !isEdit && canUseCustomCode !== false);
@@ -131,7 +143,7 @@ export function LinkFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !mutation.isPending && onOpenChange(next)}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{isEdit ? 'Editar link' : 'Novo link'}</DialogTitle>
           <DialogDescription>
@@ -164,6 +176,52 @@ export function LinkFormDialog({
               {...register('originalUrl')}
             />
           </FormField>
+
+          <div className="rounded-lg border">
+            <button
+              type="button"
+              aria-expanded={utmOpen}
+              aria-controls="utm-fields"
+              onClick={() => setUtmOpen((v) => !v)}
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>
+                Parâmetros UTM <span className="font-normal text-muted-foreground">(opcional)</span>
+              </span>
+              <ChevronDown className={cn('h-4 w-4 transition-transform', utmOpen && 'rotate-180')} aria-hidden="true" />
+            </button>
+            {utmOpen && (
+              <div id="utm-fields" className="space-y-3 border-t px-3 py-3">
+                <p className="text-xs text-muted-foreground">
+                  {canEditUtm
+                    ? 'Vão no fim do link de destino. O Google Analytics e outras ferramentas do seu site usam esses valores para saber de onde veio a visita.'
+                    : 'Preencha o link de destino primeiro.'}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {UTM_FIELDS.map((f) => (
+                    <FormField
+                      key={f.key}
+                      id={f.key}
+                      label={f.label}
+                      hint={f.key === 'utm_campaign' ? 'Também filtra a sua lista de links.' : undefined}
+                    >
+                      <Input
+                        id={f.key}
+                        placeholder={f.placeholder}
+                        autoComplete="off"
+                        spellCheck={false}
+                        disabled={!canEditUtm}
+                        value={utm[f.key]}
+                        onChange={(e) =>
+                          setValue('originalUrl', withUtm(originalUrl, f.key, e.target.value), { shouldDirty: true })
+                        }
+                      />
+                    </FormField>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           <FormField
             id="title"
