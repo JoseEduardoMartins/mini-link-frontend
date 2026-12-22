@@ -1,4 +1,4 @@
-import type { LinkListSort, LinkListStatus, Paginated, QrSettings, ShortLink } from '@/types';
+import type { CampaignSummary, LinkListSort, LinkListStatus, Paginated, QrSettings, ShortLink } from '@/types';
 import { api } from './api';
 
 export interface LinkListParams {
@@ -6,6 +6,7 @@ export interface LinkListParams {
   limit?: number;
   search?: string;
   status?: LinkListStatus;
+  campaign?: string;
   sort?: LinkListSort;
   order?: 'asc' | 'desc';
 }
@@ -25,6 +26,9 @@ export const linkService = {
   async list(params: LinkListParams) {
     const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== '' && v != null));
     return (await api.get<Paginated<ShortLink>>('/links', { params: clean })).data;
+  },
+  async campaigns() {
+    return (await api.get<CampaignSummary[]>('/links/campaigns')).data;
   },
   async get(id: string) {
     return (await api.get<ShortLink>(`/links/${id}`)).data;

@@ -33,6 +33,7 @@ export default function LinksPage() {
 
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<LinkListStatus | ''>('');
+  const [campaign, setCampaign] = useState('');
   const [sort, setSort] = useState<LinkListSort>('createdAt');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebouncedValue(search.trim(), 300);
@@ -51,14 +52,18 @@ export default function LinksPage() {
     }
   }, []);
 
-  useEffect(() => setPage(1), [debouncedSearch, status, sort]);
+  useEffect(() => setPage(1), [debouncedSearch, status, campaign, sort]);
 
-  const params = { page, limit: PAGE_SIZE, search: debouncedSearch, status: status || undefined, sort };
+  const params = { page, limit: PAGE_SIZE, search: debouncedSearch, status: status || undefined, campaign: campaign || undefined, sort };
   const query = useQuery({
     queryKey: ['links', params],
     queryFn: () => linkService.list(params),
     placeholderData: keepPreviousData,
   });
+
+  // Campanhas dos links (utm_campaign); o filtro só aparece quando existe alguma.
+  const campaigns = useQuery({ queryKey: ['links', 'campaigns'], queryFn: linkService.campaigns });
+  const campaignOptions = campaigns.data ?? [];
 
   const remove = useMutation({
     mutationFn: (link: ShortLink) => linkService.remove(link.id),
@@ -85,7 +90,7 @@ export default function LinksPage() {
     if (ok) remove.mutate(link);
   };
 
-  const filtered = !!debouncedSearch || !!status;
+  const filtered = !!debouncedSearch || !!status || !!campaign;
   const data = query.data;
 
   return (
@@ -100,8 +105,8 @@ export default function LinksPage() {
         }
       />
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        <div className="relative flex-1 sm:min-w-[12rem]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
@@ -112,12 +117,23 @@ export default function LinksPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <SelectNative aria-label="Filtrar por situação" value={status} onChange={(e) => setStatus(e.target.value as LinkListStatus | '')} className="sm:w-40">
+        <SelectNative aria-label="Filtrar por situação" value={status} onChange={(e) => setStatus(e.target.value as LinkListStatus | '')} className="sm:w-32">
           <option value="">Todos</option>
           <option value="active">Ativos</option>
           <option value="expired">Expirados</option>
           <option value="blocked">Bloqueados</option>
         </SelectNative>
+        {(campaignOptions.length > 0 || campaign) && (
+          <SelectNative aria-label="Filtrar por campanha" value={campaign} onChange={(e) => setCampaign(e.target.value)} className="sm:w-44">
+            <option value="">Campanhas</option>
+            {campaign && !campaignOptions.some((c) => c.campaign === campaign) && <option value={campaign}>{campaign}</option>}
+            {campaignOptions.map((c) => (
+              <option key={c.campaign} value={c.campaign}>
+                {c.campaign} ({c.links})
+              </option>
+            ))}
+          </SelectNative>
+        )}
         <SelectNative aria-label="Ordenar" value={sort} onChange={(e) => setSort(e.target.value as LinkListSort)} className="sm:w-48">
           <option value="createdAt">Mais recentes</option>
           <option value="clickCount">Mais clicados</option>

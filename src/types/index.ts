@@ -31,6 +31,8 @@ export interface ShortLink {
   code: string;
   originalUrl: string;
   title: string | null;
+  /** utm_campaign do destino (espelho do backend, para o filtro). */
+  utmCampaign: string | null;
   isCustom: boolean;
   expiresAt: string | null;
   status: UrlStatus;
@@ -40,6 +42,12 @@ export interface ShortLink {
   createdAt: string;
   updatedAt: string;
   shortUrl: string;
+}
+
+export interface CampaignSummary {
+  campaign: string;
+  links: number;
+  clicks: number;
 }
 
 export type LinkListStatus = 'active' | 'expired' | 'blocked';
