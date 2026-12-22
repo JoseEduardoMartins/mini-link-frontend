@@ -35,6 +35,11 @@ export function LinkRow({ link, copied, onCopy, onQr, onEdit, onDelete, renderTi
         <div className="flex items-center gap-2">
           <p className="truncate font-medium">{renderTitle ? renderTitle(title) : title}</p>
           {state !== 'active' && <Badge variant={STATE_VARIANT[state]}>{LINK_STATE_LABEL[state]}</Badge>}
+          {link.utmCampaign && (
+            <Badge variant="muted" className="min-w-[4.5rem] max-w-[50%] md:hidden lg:inline-flex" title={`Campanha: ${link.utmCampaign}`}>
+              <span className="truncate">{link.utmCampaign}</span>
+            </Badge>
+          )}
         </div>
         <a
           href={link.originalUrl}
